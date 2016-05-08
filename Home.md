@@ -1,1 +1,1 @@
-Welcome to the dqn-atari wiki!
+Check out the 'Pages' right sidebar to see more.
