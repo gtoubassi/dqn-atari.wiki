@@ -2,6 +2,7 @@
 
 The following are notes for setting up an AWS instance with GPU support for TensorFlow.  This is accurate as of 3/19/2015, and things seem to change rapidly so YMMV.  This material was cribbed from the following sources which may be helpful:
 
+* [https://github.com/saiprashanths/dl-setup](https://github.com/saiprashanths/dl-setup)
 * [https://gist.github.com/erikbern/78ba519b97b440e10640](https://gist.github.com/erikbern/78ba519b97b440e10640)
 * [https://github.com/BVLC/caffe/wiki/Install-Caffe-on-EC2-from-scratch-(Ubuntu,-CUDA-7,-cuDNN)](https://github.com/BVLC/caffe/wiki/Install-Caffe-on-EC2-from-scratch-(Ubuntu,-CUDA-7,-cuDNN))
 * [http://tleyden.github.io/blog/2014/10/25/cuda-6-dot-5-on-aws-gpu-instance-running-ubuntu-14-dot-04/](http://tleyden.github.io/blog/2014/10/25/cuda-6-dot-5-on-aws-gpu-instance-running-ubuntu-14-dot-04/)
