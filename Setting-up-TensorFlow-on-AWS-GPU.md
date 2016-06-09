@@ -37,6 +37,7 @@ google "cuda download" and find the link.  You'll want linux, x86_64, ubuntu, 14
     apt-get update -q -y
     apt-get install cuda -q -y
     echo ' /usr/local/cuda/lib64 /usr/local/cuda/lib' | tee -a /etc/ld.so.conf.d/cuda.conf > /dev/null
+    exit
 
 I think you need to update the init ramdisk and reboot:
 
