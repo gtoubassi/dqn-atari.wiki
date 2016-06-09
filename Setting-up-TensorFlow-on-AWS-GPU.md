@@ -129,7 +129,3 @@ The lines should print every 1-2 seconds.  If you give it 5 minutes to train (it
     python mnist.py --force-cpu
     
 Although it will spew the same business about firing up the GPU the actual computations are instructed to be on the cpu, so you will see each batch printed out every 15 seconds instead of 1.5 seconds.  So about 10x faster (kinda surprised its not even more).
-
-### Troubleshooting
-
-Note that on AWS I find that about 30% of the time when I fire up a new instance with the above image I get ksoftirqd pegged at 100% when I start trying to run TensorFlow on the GPU.  I haven't root caused it, but it seems [https://devtalk.nvidia.com/default/topic/880246/cuda-setup-and-installation/cuda-7-5-unstable-on-ec2-/post/4777082/#4777082).  I just keep launching until I get one that works.
