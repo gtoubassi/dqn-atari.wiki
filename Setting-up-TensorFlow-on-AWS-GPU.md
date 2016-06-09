@@ -25,34 +25,33 @@ Here is what I used: `g2.2xlarge` with ubuntu AMI `ubuntu-trusty-14.04-amd64-ser
 
 ### Get CUDA
 
-google "cuda download" and find the link.  You'll want linux, x86_64, ubuntu, 14.04 if you are using the same ubuntu AMI I am.   You want the "run local" version.  Right now the url is [http://developer.download.nvidia.com/compute/cuda/7.5/Prod/local_installers/cuda_7.5.18_linux.run](http://developer.download.nvidia.com/compute/cuda/7.5/Prod/local_installers/cuda_7.5.18_linux.run)
+google "cuda download" and find the link.  You'll want linux, x86_64, ubuntu, 14.04 if you are using the same ubuntu AMI I am.  The following assumes the version is 7.5.18.
 
-    wget http://developer.download.nvidia.com/compute/cuda/7.5/Prod/local_installers/cuda_7.5.18_linux.run 
-    chmod +x cuda_7.5.18_linux.run
-    ./cuda_7.5.18_linux.run -extract=`pwd`/nvidia_installers
-    cd nvidia_installers
-    sudo ./NVIDIA-Linux-x86_64-342.39.run 
+    sudo su
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update -q -y
+    apt-get -q -y -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" install linux-generic
+    wget http://developer.download.nvidia.com/compute/cuda/7.5/Prod/local_installers/cuda-repo-ubuntu1404-7-5-local_7.5-18_amd64.deb
 
-The driver will likely claim there is a conflict with nouveau, and offer to write a file to fix it.  Let it.  It will then tell you to reboot and the installer will exit.  Before rebooting update the init ramdisk:
+    dpkg -i cuda-repo-ubuntu1404-7-5-local_7.5-18_amd64.deb
+    apt-get update -q -y
+    apt-get install cuda -q -y
+    echo ' /usr/local/cuda/lib64 /usr/local/cuda/lib' | tee -a /etc/ld.so.conf.d/cuda.conf > /dev/null
+
+I think you need to update the init ramdisk and reboot:
 
     sudo update-initramfs -u
     sudo reboot
 
-Now you can run the installer again.  I used defaults for all questions.  If you still get grief about nouvea try googling or refer to [this](https://gist.github.com/erikbern/78ba519b97b440e10640).  Note that during one dry run I was told to uninstall the existing NVIDIA driver, and was given a command do so. I did it and it worked, so if that comes up just follow along.
+You should be able to run the following and get some outout:
 
-    cd nvdia_installers
-    sudo ./NVIDIA-Linux-x86_64-342.39.run 
-    sudo modprobe nvidia
-
-Now that the NVIDIA drivers are installed, install cuda.  I accepted all defaults, including having it install in `/usr/local/cuda-7.5` and creating an alias for `/usr/local/cuda`.
-
-    sudo ./cuda-linux64-rel-7.0.28-19326674.run
-    cd
+    nvidia-smi
 
 Add cuda to .bashrc
 
-    echo “export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/cuda/lib64” >> ~/.bashrc
-    echo “export CUDA_HOME=/usr/local/cuda” >> ~/.bashrc
+    echo "export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/cuda/lib64" >> ~/.bashrc
+    echo "export CUDA_HOME=/usr/local/cuda" >> ~/.bashrc
+    echo "export PATH=\$PATH:/usr/local/cuda/bin" >> ~/.bashrc
     . ~/.bashrc
 
 ### Install CUDNN
