@@ -68,7 +68,7 @@ In order to build TensorFlow with "older" GPU support we need the Google opensou
 
 Answer the installer questions with the defaults.  I make no warranties as to what part of your soul you are selling to Oracle by agreeing to the TOS.  Check again `java -version`.  Should be 1.8x.  Define JAVA_HOME in your .bashrc:
 
-    echo “export JAVA_HOME=/usr/lib/jvm/java-8-oracle” >> ~/.bashrc
+    echo "export JAVA_HOME=/usr/lib/jvm/java-8-oracle" >> ~/.bashrc
     . ~/.bashrc
 
 Now on to bazel.  As of this writing we need bazel 0.1.4 exactly, which is a bit stale.  As of your reading, maybe its different!  Google it if this doesn't work.
