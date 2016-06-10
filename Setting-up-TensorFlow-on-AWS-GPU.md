@@ -71,12 +71,12 @@ Answer the installer questions with the defaults.  I make no warranties as to wh
     echo "export JAVA_HOME=/usr/lib/jvm/java-8-oracle" >> ~/.bashrc
     . ~/.bashrc
 
-Now on to bazel.  As of this writing we need bazel 0.1.4 exactly, which is a bit stale.  As of your reading, maybe its different!  Google it if this doesn't work.
+Now on to bazel.  Go to https://github.com/bazelbuild/bazel/releases and download the latest bazel.  As of now its 0.3.0, so you can do this
 
     cd
-    wget https://github.com/bazelbuild/bazel/releases/download/0.1.4/bazel-0.1.4-installer-linux-x86_64.sh
-    chmod +x bazel-0.1.4-installer-linux-x86_64.sh 
-    sudo ./bazel-0.1.4-installer-linux-x86_64.sh 
+    wget https://github.com/bazelbuild/bazel/releases/download/0.3.0/bazel-0.3.0-installer-linux-x86_64.sh
+    chmod +x bazel-0.3.0-installer-linux-x86_64.sh 
+    sudo ./bazel-0.3.0-installer-linux-x86_64.sh 
     
 ### Build TensorFlow
 
@@ -108,8 +108,9 @@ Now build and install (this will take 10-20 minutes)
 Use the mnist.py that is in this repo.  It is the moral equivalent of this [tensorflow tutorial](https://www.tensorflow.org/versions/r0.7/tutorials/mnist/pros/index.html).
 
     cd
-    git clone https://github.com/gtoubassi/TensorFlowOnAWSwithGPU.git
-    cd TensorFlowOnAWSwithGPU.git
+    mkdir mnist
+    cd mnist
+    wget https://raw.githubusercontent.com/gtoubassi/dqn-atari/84x84/mnist.py
     python mnist.py
     
 
