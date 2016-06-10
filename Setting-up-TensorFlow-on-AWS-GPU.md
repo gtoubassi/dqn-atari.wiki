@@ -19,10 +19,6 @@ Here is what I used: `g2.2xlarge` with ubuntu AMI `ubuntu-trusty-14.04-amd64-ser
     sudo apt-get upgrade -y
     sudo apt-get install -y build-essential python-pip python-dev git python-numpy swig python-dev default-jdk zip zlib1g-dev
 
-    sudo apt-get install -y linux-image-extra-virtual
-    sudo reboot
-    sudo apt-get install -y linux-source linux-headers-`uname -r`
-
 ### Get CUDA
 
 google "cuda download" and find the link.  You'll want linux, x86_64, ubuntu, 14.04 if you are using the same ubuntu AMI I am.  The following assumes the version is 7.5.18.
@@ -66,7 +62,7 @@ Install the Cuda deep neural network library.  Download it from the nvidia site.
 
 In order to build TensorFlow with "older" GPU support we need the Google opensource build tool bazel.  To install bazel we need java 8.  So first check what version of java you have by running `java -version`.  Most lilely its 1.7x.  To install java 8:
 
-    add-apt-repository ppa:webupd8team/java
+    sudo add-apt-repository ppa:webupd8team/java
     sudo apt-get update
     sudo apt-get install oracle-java8-installer
 
