@@ -17,7 +17,7 @@ Here is what I used: `g2.2xlarge` with ubuntu AMI `ubuntu-trusty-14.04-amd64-ser
 
     sudo apt-get update
     sudo apt-get upgrade -y
-    sudo apt-get install -y build-essential python-pip python-dev git python-numpy swig python-dev default-jdk zip zlib1g-dev
+    sudo apt-get install -y build-essential python-pip python-dev git python-numpy swig python-dev default-jdk zip zlib1g-dev python-scipy
 
 ### Get CUDA
 
